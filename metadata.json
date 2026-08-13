@@ -1,0 +1,6 @@
+{
+  "name": "KiotViet Dashboard",
+  "description": "Hệ thống quản lý bán hàng KiotViet với Bức tranh kinh doanh, Báo cáo doanh thu, Quản lý thực đơn, Kho hàng, Phòng/Bàn và Màn hình Thu ngân POS",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
