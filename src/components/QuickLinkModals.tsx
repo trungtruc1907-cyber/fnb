@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bike, QrCode, Wallet, X, Check } from 'lucide-react';
+import { Bike, QrCode, Wallet, X, Check, ArrowRight } from 'lucide-react';
 
 interface QuickLinkModalsProps {
   type: 'delivery' | 'qr' | 'loan' | null;
@@ -11,41 +11,50 @@ export const QuickLinkModals: React.FC<QuickLinkModalsProps> = ({ type, onClose 
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full p-6 relative animate-in fade-in zoom-in duration-150">
+      <div className="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 relative animate-in fade-in zoom-in-95 duration-150 border border-slate-100">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-1 rounded-full"
+          className="absolute top-4 right-4 text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
 
         {type === 'delivery' && (
           <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 rounded-full bg-purple-100 text-kiot-navy flex items-center justify-center">
+            <div className="flex items-center space-x-3.5">
+              <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#1877f2] flex items-center justify-center">
                 <Bike className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-lg text-gray-900 font-['Hanken_Grotesk']">
-                  Giao món siêu tốc (GrabFood, Ahamove, XanhSM)
+                <h3 className="font-bold text-lg text-slate-900 font-['Hanken_Grotesk']">
+                  Giao món siêu tốc
                 </h3>
-                <p className="text-xs text-gray-500">Tự động đẩy đơn hàng sang các đối tác vận chuyển</p>
+                <p className="text-xs text-slate-500">Tự động đẩy đơn hàng sang GrabFood, Ahamove, XanhSM</p>
               </div>
             </div>
 
-            <div className="bg-purple-50 p-4 rounded-lg border border-purple-100 space-y-2 text-xs text-gray-700">
-              <div className="flex items-center space-x-2 font-semibold text-kiot-navy">
+            <div className="bg-blue-50/60 p-4 rounded-2xl border border-blue-100/80 space-y-2.5 text-xs text-slate-700">
+              <div className="flex items-center space-x-2 font-bold text-[#1877f2]">
                 <Check className="w-4 h-4 text-emerald-600" />
-                <span>Trạng thái kết nối: Đang hoạt động</span>
+                <span>Trạng thái kết nối: Đang sẵn sàng hoạt động</span>
               </div>
-              <p>• GrabFood: Đã kết nối (Chi nhánh trung tâm)</p>
-              <p>• Ahamove: Đã kết nối (Chi nhánh trung tâm)</p>
-              <p>• XanhSM Bike: Sẵn sàng nhận đơn</p>
+              <p className="flex items-center justify-between text-slate-600">
+                <span>• GrabFood Express:</span>
+                <span className="font-bold text-emerald-600">Đã kích hoạt</span>
+              </p>
+              <p className="flex items-center justify-between text-slate-600">
+                <span>• Ahamove Siêu Tốc:</span>
+                <span className="font-bold text-emerald-600">Đã kích hoạt</span>
+              </p>
+              <p className="flex items-center justify-between text-slate-600">
+                <span>• XanhSM Giao Hàng:</span>
+                <span className="font-bold text-emerald-600">Đã kích hoạt</span>
+              </p>
             </div>
 
             <button
               onClick={onClose}
-              className="w-full py-2.5 bg-kiot-navy text-white rounded-lg font-semibold text-xs"
+              className="w-full py-3 bg-[#1877f2] hover:bg-[#1565d8] text-white rounded-xl font-bold text-xs shadow-sm transition-all cursor-pointer"
             >
               Cấu hình tích hợp vận chuyển
             </button>
@@ -54,74 +63,78 @@ export const QuickLinkModals: React.FC<QuickLinkModalsProps> = ({ type, onClose 
 
         {type === 'qr' && (
           <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center">
+            <div className="flex items-center space-x-3.5">
+              <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
                 <QrCode className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-lg text-gray-900 font-['Hanken_Grotesk']">
-                  Thanh toán QR Ting Ting Miễn Phí
+                <h3 className="font-bold text-lg text-slate-900 font-['Hanken_Grotesk']">
+                  Thanh toán QR Ting Ting
                 </h3>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-500">
                   Tự động phát âm thanh thông báo khi khách chuyển khoản thành công
                 </p>
               </div>
             </div>
 
-            <div className="bg-amber-50 p-4 rounded-lg border border-amber-200 text-center space-y-3">
-              <div className="w-36 h-36 mx-auto bg-white p-2 rounded border border-gray-200 flex items-center justify-center font-mono text-2xs">
-                [ MÃ VIETQR DỘNG - KIOTVIET ]
+            <div className="bg-slate-50 p-5 rounded-2xl border border-slate-200/80 text-center space-y-3">
+              <div className="w-40 h-40 mx-auto bg-white p-3 rounded-2xl border border-slate-200 flex flex-col items-center justify-center shadow-xs">
+                <QrCode className="w-24 h-24 text-slate-800" />
+                <span className="text-[10px] font-bold text-slate-500 mt-1 font-mono">VIETQR DỘNG PRO</span>
               </div>
-              <p className="text-xs font-semibold text-amber-900">
-                Ngân hàng VietinBank - STK: 1088998899
-              </p>
+              <div>
+                <p className="text-xs font-bold text-slate-800">
+                  Ngân hàng VietinBank - STK: 1088 9988 99
+                </p>
+                <p className="text-[11px] text-slate-500 mt-0.5">Chủ TK: CỬA HÀNG ẨM THỰC TRUNG TÂM</p>
+              </div>
             </div>
 
             <button
               onClick={onClose}
-              className="w-full py-2.5 bg-[#ffbd54] text-[#734d00] rounded-lg font-bold text-xs"
+              className="w-full py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold text-xs shadow-sm transition-all cursor-pointer"
             >
-              Cài đặt loa thông báo Ting Ting
+              Cài đặt Loa thông báo Ting Ting
             </button>
           </div>
         )}
 
         {type === 'loan' && (
           <div className="space-y-4">
-            <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 rounded-full bg-purple-100 text-kiot-navy flex items-center justify-center">
+            <div className="flex items-center space-x-3.5">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                 <Wallet className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="font-bold text-lg text-gray-900 font-['Hanken_Grotesk']">
+                <h3 className="font-bold text-lg text-slate-900 font-['Hanken_Grotesk']">
                   KiotViet Capital - Vay vốn kinh doanh
                 </h3>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-500">
                   Hạn mức phê duyệt sẵn lên tới 1.000.000.000 VNĐ dựa trên doanh thu
                 </p>
               </div>
             </div>
 
-            <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg space-y-2 text-xs">
+            <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-2.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-gray-500">Hạn mức phê duyệt nhanh:</span>
-                <span className="font-bold text-kiot-navy">1.000.000.000 đ</span>
+                <span className="text-slate-500">Hạn mức phê duyệt nhanh:</span>
+                <span className="font-black text-[#1877f2] font-mono-num">1.000.000.000 đ</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-500">Lãi suất ưu đãi từ:</span>
-                <span className="font-bold text-emerald-600">0.8%/tháng</span>
+                <span className="text-slate-500">Lãi suất ưu đãi từ:</span>
+                <span className="font-bold text-emerald-600">0.8% / tháng</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-500">Thời gian giải ngân:</span>
-                <span className="font-bold text-gray-900">Trong 24 giờ</span>
+                <span className="text-slate-500">Thời gian giải ngân:</span>
+                <span className="font-bold text-slate-900">Trong 24 giờ làm việc</span>
               </div>
             </div>
 
             <button
               onClick={onClose}
-              className="w-full py-2.5 bg-kiot-navy text-white rounded-lg font-semibold text-xs"
+              className="w-full py-3 bg-[#1877f2] hover:bg-[#1565d8] text-white rounded-xl font-bold text-xs shadow-sm transition-all cursor-pointer"
             >
-              Gửi yêu cầu tư vấn vay vốn
+              Gửi yêu cầu tư vấn gói vay
             </button>
           </div>
         )}
